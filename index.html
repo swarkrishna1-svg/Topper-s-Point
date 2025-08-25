@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Class 9 Study Hub</title>
+  <style>
+    :root{
+      --bg:#0f172a;        /* slate-900 */
+      --card:#111827;      /* gray-900 */
+      --muted:#cbd5e1;     /* slate-300 */
+      --text:#e5e7eb;      /* gray-200 */
+      --brand:#60a5fa;     /* blue-400 */
+      --accent:#22d3ee;    /* cyan-400 */
+      --ring:#334155;      /* slate-700 */
+      --ok:#34d399;        /* green-400 */
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{cursor:pointer;border:0;background:transparent;color:inherit}
+
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:.75rem 1rem;border-bottom:1px solid var(--ring);background:rgba(15,23,42,.8);backdrop-filter:blur(6px)
+    }
+    .brand{display:flex;align-items:center;gap:.6rem}
+    .brand .logo{font-size:1.5rem}
+    .brand h1{font-size:1.1rem;margin:0;font-weight:700;letter-spacing:.2px}
+
+    .nav{display:flex;gap:.5rem;flex-wrap:wrap}
+    .nav-btn{
+      padding:.5rem .8rem;border:1px solid var(--ring);border-radius:.6rem;
+      transition:all .2s ease; background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)
+    }
+    .nav-btn:hover{border-color:var(--brand);box-shadow:0 0 0 3px rgba(96,165,250,.15)}
+
+    .utility{
+      display:flex;gap:.75rem;align-items:center;justify-content:space-between;
+      padding:1rem;flex-wrap:wrap
+    }
+    #searchInput{
+      flex:1;min-width:220px;padding:.7rem .9rem;border-radius:.7rem;border:1px solid var(--ring);
+      background:#0b1223;color:var(--text);outline:none
+    }
+    #searchInput:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+    .hint{font-size:.85rem;color:var(--muted);opacity:.9}
+
+    main{padding:1rem}
+    .page{display:none;gap:1rem}
+    .page.active{display:block}
+
+    .hero{
+      border:1px solid var(--ring);border-radius:1rem;padding:1.2rem;background:linear-gradient(180deg,rgba(96,165,250,.07),transparent);
+    }
+    .hero h2{margin:.2rem 0 .4rem;font-size:1.4rem}
+    .grid{
+      display:grid;gap:.9rem;margin-top:1rem;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr))
+    }
+    .card{
+      border:1px solid var(--ring);border-radius:1rem;padding:1rem;background:var(--card);
+      transition:transform .15s ease,border .15s ease
+    }
+    .card:hover{transform:translateY(-2px);border-color:var(--brand)}
+    .card.link{display:block}
+
+    .page-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem}
+    .page-head h2{margin:0;font-size:1.2rem}
+
+    .two-col{display:grid;gap:1rem;grid-template-columns:1fr}
+    @media (min-width:900px){.two-col{grid-template-columns:1fr 1fr}}
+
+    .notes{display:grid;gap:.75rem}
+    .note{background:var(--card);border:1px solid var(--ring);border-radius:1rem;padding:1rem}
+    .note h4{margin:.1rem 0 .5rem}
+    .note p{margin:.35rem 0;color:var(--muted)}
+    .note ul{margin:.4rem 0 .2rem .9rem}
+
+    .accordions{display:grid;gap:.5rem}
+    .accordion{border:1px solid var(--ring);border-radius:.8rem;overflow:hidden;background:var(--card)}
+    .ac-header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.75rem 1rem;border-bottom:1px solid transparent}
+    .ac-header button{font-weight:600}
+    .ac-body{display:none;padding:.75rem 1rem;border-top:1px dashed var(--ring)}
+    .ac-body.open{display:block}
+
+    .q-list{margin:.25rem 0 .25rem 1.1rem}
+    .q-list li{margin:.35rem 0}
+
+    .footer{padding:1rem;border-top:1px solid var(--ring);color:var(--muted);text-align:center;margin-top:2rem}
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📘</span>
+      <h1>Class 9 Study Hub</h1>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="nav">
+      <button class="nav-btn" data-target="home">Home</button>
+      <button class="nav-btn" data-target="science">Science</button>
+      <button class="nav-btn" data-target="mathematics">Mathematics</button>
+      <button class="nav-btn" data-target="social">Social Science</button>
+    </nav>
+  </header>
+
+  <!-- Search & Info -->
+  <section class="utility">
+    <input id="searchInput" type="search" placeholder="Search notes & questions..." aria-label="Search" />
+    <div class="hint" id="adminHint">
+      Admin Tip: Edit notes & questions in <code>content</code> (inside this file) for monthly updates.
+    </div>
+  </section>
+
+  <!-- Pages -->
+  <main>
+    <!-- HOME -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <h2>Welcome to Class 9 Study Hub</h2>
+        <p>Your one-stop place for clean notes and chapter-wise Important Questions.</p>
+      </div>
+
+      <div class="grid">
+        <a class="card link" data-target="science">
+          <h3>Science</h3>
+          <p>Physics, Chemistry & Biology combined</p>
+        </a>
+        <a class="card link" data-target="mathematics">
+          <h3>Mathematics</h3>
+          <p>Formulas, Examples & Practice</p>
+        </a>
+        <a class="card link" data-target="social">
+          <h3>Social Science</h3>
+          <p>History, Civics, Geography, Economics</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- SCIENCE (single subject, no internal subtabs) -->
+    <section id="page-science" class="page">
+      <header class="page-head">
+        <h2>Science</h2>
+      </header>
+      <div class="two-col">
+        <section>
+          <h3>Notes</h3>
+          <div id="science-notes" class="notes"></div>
+        </section>
+        <section>
+          <h3>Important Questions</h3>
+          <div id="science-questions" class="accordions"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- MATHEMATICS -->
+    <section id="page-mathematics" class="page">
+      <header class="page-head">
+        <h2>Mathematics</h2>
+      </header>
+      <div class="two-col">
+        <section>
+          <h3>Notes</h3>
+          <div id="math-notes" class="notes"></div>
+        </section>
+        <section>
+          <h3>Important Questions</h3>
+          <div id="math-questions" class="accordions"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- SOCIAL SCIENCE (single subject, no internal subtabs) -->
+    <section id="page-social" class="page">
+      <header class="page-head">
+        <h2>Social Science</h2>
+      </header>
+      <div class="two-col">
+        <section>
+          <h3>Notes</h3>
+          <div id="social-notes" class="notes"></div>
+        </section>
+        <section>
+          <h3>Important Questions</h3>
+          <div id="social-questions" class="accordions"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> Class 9 Study Hub • Single-file build</small>
+  </footer>
+
+  <script>
+    /* ===============================
+       Class 9 Study Hub – Admin Notes
+       --------------------------------
+       HOW TO UPDATE MONTHLY:
+       1) Edit the 'content' object below.
+       2) Add chapters under each subject as { "Chapter Name": ["Q1", "Q2", ...] }.
+       3) Add Notes as an array of cards: { title, text, bullets? }.
+       4) Save this file. No other changes needed.
+    ================================== */
+
+    const content = {
+      /* SCIENCE: Combined Physics + Chemistry + Biology */
+      science: {
+        notes: [
+          /* Physics */
+          { title: "Physics — Motion: Key Ideas", text: "Distance vs displacement; speed vs velocity; acceleration.", bullets:[
+            "Speed = Distance / Time; Velocity = Displacement / Time",
+            "Uniform & non-uniform motion; average vs instantaneous speed",
+            "Acceleration = change in velocity / time (m/s²)"
+          ]},
+          { title: "Physics — Graphs in Motion", text: "Reading distance–time & velocity–time graphs.", bullets:[
+            "Slope of distance–time → speed",
+            "Area under velocity–time → displacement"
+          ]},
+          { title: "Physics — Force & Laws", text: "Inertia, momentum, Newton's 3 laws, action–reaction."},
+          { title: "Physics — Gravitation", text: "Universal law of gravitation; free fall; weight; buoyancy."},
+          { title: "Physics — Work & Energy", text: "Work, power, kinetic & potential energy; work–energy theorem."},
+          { title: "Physics — Sound", text: "Production, propagation, characteristics, speed, echoes."},
+
+          /* Chemistry */
+          { title: "Chemistry — Matter in Our Surroundings", text: "States of matter; effect of temperature & pressure.", bullets:[
+            "Inter-particle space & attraction",
+            "Latent heat & change of state"
+          ]},
+          { title: "Chemistry — Is Matter Around Us Pure?", text: "Mixtures vs compounds; separation techniques."},
+          { title: "Chemistry — Atoms & Molecules", text: "Laws of chemical combination; writing formulae; mole concept."},
+          { title: "Chemistry — Structure of the Atom", text: "Subatomic particles; Thomson, Rutherford, Bohr models; valency & isotopes."},
+
+          /* Biology */
+          { title: "Biology — Fundamental Unit of Life", text: "Cell organelles & functions; plasma membrane; cell wall."},
+          { title: "Biology — Tissues", text: "Plant and animal tissues: types, structure, functions."},
+          { title: "Biology — Diversity in Living Organisms", text: "Classification: kingdoms, phyla, characteristics."},
+          { title: "Biology — Why Do We Fall Ill?", text: "Health & disease; infectious agents; prevention."},
+          { title: "Biology — Natural Resources", text: "Air, water, soil, biogeochemical cycles, sustainability."},
+          { title: "Biology — Improvement in Food Resources", text: "Crop variety improvement, protection & management; animal husbandry."}
+        ],
+        questions: {
+          /* Physics */
+          "Physics — Motion": [
+            "Define distance and displacement with suitable examples.",
+            "A car moves 120 m in 20 s; displacement is 80 m in same time. Find speed and average velocity.",
+            "Differentiate between uniform and non-uniform motion.",
+            "A body’s velocity changes from 10 m/s to 25 m/s in 3 s. Find acceleration.",
+            "Plot a velocity–time graph for uniform acceleration 2 m/s² for 5 s and calculate displacement."
+          ],
+          "Physics — Force & Laws": [
+            "State Newton’s three laws with one example each.",
+            "Define inertia and momentum. A 2 kg object moving at 3 m/s: find momentum.",
+            "Explain why a passenger lurches forward when a moving bus stops suddenly.",
+            "How do action and reaction forces act when you walk?",
+            "Differentiate balanced and unbalanced forces with examples."
+          ],
+          "Physics — Gravitation": [
+            "State the universal law of gravitation and define G.",
+            "Differentiate between mass and weight. Why does weight vary from place to place?",
+            "Derive the equation for free-fall velocity or distance under gravity.",
+            "What is buoyancy? State Archimedes’ principle with an example.",
+            "Why do objects feel lighter in water?"
+          ],
+          "Physics — Work & Energy": [
+            "Define work, power, and energy with SI units.",
+            "State and explain the work–energy theorem with an example.",
+            "Differentiate kinetic and potential energy; derive KE = 1/2 mv².",
+            "A 5 kg object is lifted by 2 m. Calculate potential energy gained.",
+            "What are commercial units of energy? Convert 1 kWh to joules."
+          ],
+          "Physics — Sound": [
+            "Explain how sound is produced and propagated.",
+            "Define frequency, amplitude, time period, and wavelength.",
+            "On what factors does the speed of sound depend?",
+            "What is an echo? State conditions and applications.",
+            "Differentiate audible, infrasonic, and ultrasonic waves."
+          ],
+
+          /* Chemistry */
+          "Chemistry — Matter in Our Surroundings": [
+            "Explain diffusion with two daily-life examples.",
+            "Why is evaporation a surface phenomenon? List factors affecting it.",
+            "Differentiate between boiling and evaporation (any four points).",
+            "Define latent heat of fusion and vaporization with units.",
+            "Explain inter-particle attraction and spaces in terms of states of matter."
+          ],
+          "Chemistry — Is Matter Around Us Pure?": [
+            "Differentiate mixture and compound (at least five points).",
+            "Explain any three methods of separation with principle and use.",
+            "What is a colloid? Give properties and two examples.",
+            "Define concentration: mass % and volume %.",
+            "What is the purpose of crystallization?"
+          ],
+          "Chemistry — Atoms & Molecules": [
+            "State the law of conservation of mass and constant proportions.",
+            "Write chemical formulae for given compounds using valency rules.",
+            "Define mole. Convert given particles/mass to moles (examples).",
+            "Calculate molecular mass of common compounds (e.g., H₂SO₄, CaCO₃).",
+            "Differentiate atom, molecule, and ion with examples."
+          ],
+          "Chemistry — Structure of the Atom": [
+            "Describe Thomson, Rutherford, and Bohr models of atom.",
+            "Define atomic number, mass number, isotopes, and isobars.",
+            "Draw a Bohr model for sodium and chlorine atoms.",
+            "What are valency and octet rule? Explain with examples.",
+            "List uses and hazards of isotopes."
+          ],
+
+          /* Biology */
+          "Biology — Fundamental Unit of Life": [
+            "Draw and label a plant cell; write functions of any four organelles.",
+            "Why is the plasma membrane selectively permeable?",
+            "Differentiate prokaryotic and eukaryotic cells (any five points).",
+            "Explain osmosis and diffusion with examples.",
+            "What is the role of mitochondria and ribosomes?"
+          ],
+          "Biology — Tissues": [
+            "Classify plant tissues with diagrams and functions.",
+            "Differentiate simple and complex permanent tissues.",
+            "Explain meristematic tissues and their types.",
+            "Write features and functions of xylem and phloem.",
+            "List types of muscle tissue and their characteristics."
+          ],
+          "Biology — Diversity in Living Organisms": [
+            "Explain the basis of classification: cell type, body organization, etc.",
+            "Give characteristics of major groups: Monera to Animalia.",
+            "Differentiate non-vascular and vascular plants with examples.",
+            "What are vertebrates and invertebrates?",
+            "Discuss advantages of systematic naming (binomial nomenclature)."
+          ],
+          "Biology — Why Do We Fall Ill?": [
+            "Define health and disease; list factors affecting health.",
+            "Differentiate acute and chronic diseases with examples.",
+            "Explain infectious agents and their modes of transmission.",
+            "Principles of prevention: general & specific.",
+            "Role of public hygiene and nutrition in prevention."
+          ],
+          "Biology — Natural Resources": [
+            "Explain the role of atmosphere, hydrosphere, and lithosphere.",
+            "Describe water, carbon, nitrogen, and oxygen cycles.",
+            "What is the greenhouse effect?",
+            "List causes and effects of air and water pollution.",
+            "Suggest strategies for resource conservation."
+          ],
+          "Biology — Improvement in Food Resources": [
+            "What is crop variety improvement? Aims and methods.",
+            "Explain crop production management and protection.",
+            "State the importance of irrigation and manures/fertilizers.",
+            "Discuss animal husbandry: dairy, poultry, fisheries.",
+            "What are integrated pest management practices?"
+          ]
+        }
+      },
+
+      /* MATHEMATICS */
+      mathematics: {
+        notes: [
+          { title: "Number Systems", text: "Real numbers, irrational numbers, decimal expansions.", bullets:[
+            "Terminating vs non-terminating recurring decimals",
+            "Euclid's division algorithm; HCF & LCM",
+            "Rationalization basics"
+          ]},
+          { title: "Polynomials", text: "Types, degree, zeros; factorization & identities."},
+          { title: "Coordinate Geometry", text: "Cartesian plane: axes, quadrants; distance & midpoint formulas."},
+          { title: "Linear Equations in Two Variables", text: "Graphical solutions; intercepts; applications."},
+          { title: "Euclid’s Geometry", text: "Axioms & postulates; basic results."},
+          { title: "Lines & Angles", text: "Pairs of angles; parallel lines; angle sum properties."},
+          { title: "Triangles", text: "Congruence criteria; inequalities; mid-point theorem (intro)."},
+          { title: "Quadrilaterals", text: "Parallelogram properties; mid-point theorem; special cases."},
+          { title: "Circles", text: "Chord properties; perpendicular bisector; arcs & angles."},
+          { title: "Heron’s Formula", text: "Area of triangle & applications (composite shapes)."},
+          { title: "Surface Areas & Volumes", text: "Cuboid, cube, cylinder, cone, sphere; frustum (intro)."},
+          { title: "Statistics", text: "Collection, tabulation; mean/median/mode; bar graphs & histograms."},
+          { title: "Probability", text: "Experimental (empirical) probability; simple events."}
+        ],
+        questions: {
+          "Number Systems": [
+            "Show that √2 is irrational.",
+            "Express 0.23̅ as a fraction.",
+            "Find HCF(96, 404) using Euclid’s algorithm.",
+            "Prove that the square of any odd integer is of the form 8k+1.",
+            "Rationalize: 1/(√7−√5)."
+          ],
+          "Polynomials": [
+            "Find zeros of p(x)=x²−5x+6 and verify relations.",
+            "If α,β are zeros of x²−3x+2, find a quadratic with zeros 2α,2β.",
+            "Divide 2x³+3x²−5x+6 by x−2 and find remainder.",
+            "Factorize 8x³+27 using identities.",
+            "Show that x+1 is a factor of x³+3x²+x−5 and find the other factors."
+          ],
+          "Coordinate Geometry": [
+            "Find distance between A(−2,3) and B(4,−1).",
+            "Find midpoint of AB where A(1,2), B(7,6).",
+            "Find the coordinates of the point dividing AB in ratio 2:3.",
+            "Which quadrant does (−5,4) lie in? Explain.",
+            "Plot and interpret points related to a real-life context."
+          ],
+          "Linear Equations in Two Variables": [
+            "Graph 2x+3y=12 and find intercepts.",
+            "Write five solutions of x−2y=4.",
+            "Form an equation for a line passing through (2,3) with slope 1.",
+            "Solve a word problem reducible to ax+by=c.",
+            "Explain dependent vs independent variables with examples."
+          ],
+          "Euclid’s Geometry": [
+            "State Euclid’s five postulates.",
+            "Give an example illustrating that a postulate is universal truth.",
+            "Differentiate axiom and postulate with one example each.",
+            "How do axioms lead to theorems? Give one simple chain.",
+            "Explain the role of undefined terms in geometry."
+          ],
+          "Lines & Angles": [
+            "Define corresponding, alternate interior, and co-interior angles.",
+            "If a∥b and a transversal cuts them, prove a pair of angle equalities.",
+            "Find x if given angle relations in a figure (algebraic).",
+            "State and use the angle sum property of a triangle.",
+            "Prove vertically opposite angles are equal."
+          ],
+          "Triangles": [
+            "State and prove SAS congruence criterion.",
+            "In ΔABC, if AB=AC, show that ∠B=∠C.",
+            "Prove that angles opposite to equal sides are equal.",
+            "Inequalities in triangles: state and apply.",
+            "Mid-point theorem (intro) applications."
+          ],
+          "Quadrilaterals": [
+            "Prove: diagonals of a rectangle are equal and bisect each other.",
+            "State conditions for a quadrilateral to be a parallelogram.",
+            "In a parallelogram, opposite angles are equal—prove.",
+            "Mid-point theorem in triangles leading to parallelogram results.",
+            "Solve numerical based on parallelogram properties."
+          ],
+          "Circles": [
+            "Define chord, arc, diameter, radius; basic properties.",
+            "Prove: perpendicular from center to chord bisects the chord.",
+            "Equal chords subtend equal angles at the center—prove.",
+            "Locate center of a circle using two chords (construction idea).",
+            "Solve angle-chord problems."
+          ],
+          "Heron’s Formula": [
+            "Derive Heron’s formula for area of a triangle.",
+            "Use Heron’s formula to find the area of a plot (composite).",
+            "Find area of an isosceles triangle with given sides.",
+            "Compare areas of two triangles with same perimeter.",
+            "Application to quadrilaterals split into triangles."
+          ],
+          "Surface Areas & Volumes": [
+            "Find TSA and CSA of a cylinder with given dimensions.",
+            "Volume of a cone and sphere—numericals.",
+            "Real-life word problems mixing two solids.",
+            "Convert units and compare capacities.",
+            "Paint required to coat a container—application."
+          ],
+          "Statistics": [
+            "Tabulate raw data into frequency table.",
+            "Find mean, median, and mode for given data.",
+            "Draw bar graph/histogram and interpret.",
+            "Choose the best average for a dataset—justify.",
+            "Solve a case-study style question."
+          ],
+          "Probability": [
+            "Define experimental probability with an example.",
+            "Coin/toss experiments—estimate probabilities.",
+            "Draw sample space for simple events.",
+            "Compare experimental with theoretical probability.",
+            "Discuss limitations of small sample sizes."
+          ]
+        }
+      },
+
+      /* SOCIAL SCIENCE: Combined History + Civics + Geography + Economics */
+      social: {
+        notes: [
+          { title: "History — The French Revolution", text: "Causes, events, outcomes; Declaration of Rights; legacy."},
+          { title: "History — Socialism & Russian Revolution", text: "Tsarist regime, 1917 revolutions, Bolsheviks; impacts."},
+          { title: "History — Nazism & Rise of Hitler", text: "Weimar Germany, ideology, propaganda, persecution."},
+          { title: "History — Forest Society & Colonialism", text: "Colonial policies, resistance, changing livelihoods."},
+          { title: "History — Pastoralists in the Modern World", text: "Pastoral communities and colonial rule."},
+          { title: "History — Peasants & Farmers", text: "Agrarian changes in different regions."},
+
+          { title: "Civics — Democracy in the Contemporary World", text: "Democratization, case studies, global context."},
+          { title: "Civics — What is Democracy? Why Democracy?", text: "Meaning, features, merits & criticisms."},
+          { title: "Civics — Constitutional Design", text: "Making of the Indian Constitution; key values."},
+          { title: "Civics — Electoral Politics", text: "Elections, constituencies, model code, campaigning."},
+          { title: "Civics — Working of Institutions", text: "Parliament, executive, judiciary—roles & processes."},
+          { title: "Civics — Democratic Rights", text: "Fundamental rights, case studies, violations & remedies."},
+
+          { title: "Geography — India: Size & Location", text: "Extent, neighbors, IST; strategic location."},
+          { title: "Geography — Physical Features of India", text: "Himalayas, plains, plateau, desert, coasts, islands."},
+          { title: "Geography — Drainage", text: "River systems: Himalayan & Peninsular; lakes.", bullets:["Ganga, Brahmaputra systems; Godavari, Krishna, Kaveri"]},
+          { title: "Geography — Climate", text: "Monsoon mechanism; seasons; regional variations."},
+          { title: "Geography — Natural Vegetation & Wildlife", text: "Types, distribution, conservation."},
+          { title: "Geography — Population", text: "Size, distribution, density, growth & composition."},
+
+          { title: "Economics — The Story of Village Palampur", text: "Factors of production; farm/non-farm activities."},
+          { title: "Economics — People as Resource", text: "Human capital, education, health."},
+          { title: "Economics — Poverty as a Challenge", text: "Poverty line, causes, anti-poverty measures."},
+          { title: "Economics — Food Security in India", text: "PDS, buffer stock, famine, reforms."}
+        ],
+        questions: {
+          "History — The French Revolution": [
+            "Discuss the role of the Estates-General and the Tennis Court Oath.",
+            "Explain the Reign of Terror and its impact.",
+            "What were the main features of the Declaration of the Rights of Man and Citizen?",
+            "How did the revolution transform French society?",
+            "Trace the rise of Napoleon and his reforms."
+          ],
+          "History — Socialism & Russian Revolution": [
+            "Summarize causes of the 1917 revolutions.",
+            "Differentiate Mensheviks and Bolsheviks.",
+            "Explain war communism and NEP.",
+            "Assess the impact of the Revolution on world politics.",
+            "Role of Lenin in shaping Soviet state."
+          ],
+          "History — Nazism & Rise of Hitler": [
+            "Describe conditions in Germany post WWI that led to Nazism.",
+            "How did propaganda consolidate Nazi power?",
+            "Explain the persecution of Jews with stages/events.",
+            "What were the features of Nazi ideology?",
+            "Evaluate the fall of Nazi Germany."
+          ],
+          "History — Forest Society & Colonialism": [
+            "Explain colonial forest policies and their impact.",
+            "How did forest communities resist?",
+            "Case study: Bastar rebellion or similar.",
+            "Commercial forestry vs subsistence needs—discuss.",
+            "Long-term ecological effects of policies."
+          ],
+          "Civics — What is Democracy? Why Democracy?": [
+            "Explain any five arguments for democracy.",
+            "Differentiate democratic and non-democratic regimes.",
+            "List common features of democratic governments.",
+            "Critically evaluate limitations of democracy.",
+            "Give examples of non-democratic features in a democracy."
+          ],
+          "Geography — Drainage": [
+            "Compare Himalayan and Peninsular river systems.",
+            "Explain features of the Ganga-Brahmaputra delta.",
+            "Discuss the role of rivers in economy and culture.",
+            "Causes and control of floods in India.",
+            "Explain the origin and significance of natural lakes."
+          ],
+          "Economics — People as Resource": [
+            "How does education improve the quality of population?",
+            "Health as human capital—explain with examples.",
+            "Distinguish market and non-market activities.",
+            "Explain unemployment and its types in India.",
+            "Suggest policy measures to build human capital."
+          ]
+        }
+      }
+    };
+
+    /* ========= App Logic ========= */
+
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+    const pages = {
+      home: $("#page-home"),
+      science: $("#page-science"),
+      mathematics: $("#page-mathematics"),
+      social: $("#page-social")
+    };
+
+    const render = {
+      notes(container, notesArr) {
+        container.innerHTML = "";
+        notesArr.forEach(n => {
+          const card = document.createElement("article");
+          card.className = "note";
+          card.innerHTML = `
+            <h4>${escapeHTML(n.title)}</h4>
+            ${n.text ? `<p>${escapeHTML(n.text)}</p>` : ""}
+            ${Array.isArray(n.bullets) ? `<ul>${n.bullets.map(b=>`<li>${escapeHTML(b)}</li>`).join("")}</ul>` : ""}
+          `;
+          container.appendChild(card);
+        });
+      },
+      questions(container, qObj) {
+        container.innerHTML = "";
+        Object.entries(qObj).forEach(([chapter, qs]) => {
+          const ac = document.createElement("div");
+          ac.className = "accordion";
+          ac.innerHTML = `
+            <div class="ac-header">
+              <button aria-expanded="false">${escapeHTML(chapter)}</button>
+              <span>${qs.length} Qs</span>
+            </div>
+            <div class="ac-body">
+              <ol class="q-list">
+                ${qs.map(q => `<li>${escapeHTML(q)}</li>`).join("")}
+              </ol>
+            </div>
+          `;
+          const btn = $("button", ac);
+          const body = $(".ac-body", ac);
+          btn.addEventListener("click", () => {
+            const open = body.classList.toggle("open");
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+          container.appendChild(ac);
+        });
+      }
+    };
+
+    function escapeHTML(s){
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function showPage(key){
+      Object.values(pages).forEach(p => p.classList.remove("active"));
+      (pages[key] || pages.home).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if(key === "science") {
+        render.notes($("#science-notes"), content.science.notes);
+        render.questions($("#science-questions"), content.science.questions);
+      }
+      if(key === "mathematics") {
+        render.notes($("#math-notes"), content.mathematics.notes);
+        render.questions($("#math-questions"), content.mathematics.questions);
+      }
+      if(key === "social") {
+        render.notes($("#social-notes"), content.social.notes);
+        render.questions($("#social-questions"), content.social.questions);
+      }
+    }
+
+    /* Search (simple highlight across visible page) */
+    function applySearch(term){
+      term = term.trim().toLowerCase();
+      const page = document.querySelector(".page.active");
+      if(!page) return;
+      $$("mark.__hit", page).forEach(m => {
+        const parent = m.parentNode; parent.replaceChild(document.createTextNode(m.textContent), m); parent.normalize();
+      });
+      if(!term){ return; }
+      const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, null);
+      let node; while ((node = walker.nextNode())) {
+        const text = node.nodeValue; const idx = text.toLowerCase().indexOf(term);
+        if(idx >= 0 && node.parentElement && !["SCRIPT","STYLE"].includes(node.parentElement.tagName)){
+          const before = document.createTextNode(text.slice(0, idx));
+          const hit = document.createElement("mark"); hit.className="__hit"; hit.textContent = text.slice(idx, idx + term.length);
+          const after = document.createTextNode(text.slice(idx + term.length));
+          node.parentNode.replaceChild(after, node); node.parentNode.insertBefore(hit, after); node.parentNode.insertBefore(before, hit);
+        }
+      }
+    }
+
+    function init(){
+      document.querySelector("#year").textContent = new Date().getFullYear();
+      $$(".nav-btn").forEach(btn=>{ btn.addEventListener("click", () => showPage(btn.dataset.target)); });
+      $$(".card.link").forEach(card=>{ card.addEventListener("click", () => showPage(card.dataset.target)); });
+      document.querySelector("#searchInput").addEventListener("input", (e)=> applySearch(e.target.value));
+      // initial render of Science page so content is ready when opened
+      render.notes($("#science-notes"), content.science.notes);
+      render.questions($("#science-questions"), content.science.questions);
+      render.notes($("#math-notes"), content.mathematics.notes);
+      render.questions($("#math-questions"), content.mathematics.questions);
+      render.notes($("#social-notes"), content.social.notes);
+      render.questions($("#social-questions"), content.social.questions);
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
